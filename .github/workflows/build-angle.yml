@@ -16,7 +16,7 @@ jobs:
           echo "$HOME/depot_tools" >> $GITHUB_PATH
       - run: |
           mkdir -p $HOME/angle && cd $HOME/angle
-          gclient config --name . https://chromium.googlesource.com/angle/angle.git --unmanaged
+          gclient config --unmanaged https://chromium.googlesource.com/angle/angle.git
           gclient sync --no-history --shallow
         env:
           DEPOT_TOOLS_WIN_TOOLCHAIN: 0
