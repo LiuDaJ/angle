@@ -1,0 +1,37 @@
+name: Build ANGLE arm64
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /usr/local/share/boost
+          df -h /
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y python3 git ninja-build pkg-config libgl1-mesa-dev libglu1-mesa-dev
+      - run: |
+          git clone --depth 1 https://chromium.googlesource.com/chromium/tools/depot_tools.git $HOME/depot_tools
+          echo "$HOME/depot_tools" >> $GITHUB_PATH
+      - run: |
+          mkdir -p $HOME/angle && cd $HOME/angle
+          gclient config --name . https://chromium.googlesource.com/angle/angle.git --unmanaged
+          gclient sync --no-history --shallow
+        env:
+          DEPOT_TOOLS_WIN_TOOLCHAIN: 0
+      - run: |
+          cd $HOME/angle
+          gn gen out/android --args='target_os="android" target_cpu="arm64" is_debug=false is_official_build=true is_component_build=false angle_enable_vulkan=true angle_enable_gl=true angle_build_tests=false angle_build_samples=false symbol_level=1 use_lld=true'
+      - run: |
+          cd $HOME/angle
+          ninja -C out/android -j4 libEGL_angle libGLESv2_angle libGLESv1_CM_angle libfeature_support_angle
+      - run: |
+          mkdir -p $HOME/out
+          find $HOME/angle/out/android -name "*.so" -exec cp -v {} $HOME/out/ \;
+          ls -lh $HOME/out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: angle-arm64
+          path: ~/out/*.so
+          retention-days: 30
