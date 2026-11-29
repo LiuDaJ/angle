@@ -33,7 +33,7 @@ jobs:
           DEPOT_TOOLS_WIN_TOOLCHAIN: 0
       - run: |
           cd $HOME/angle
-          gn gen out/android --args='target_os="android" target_cpu="arm64" is_debug=false is_official_build=true is_component_build=false angle_enable_vulkan=true angle_enable_gl=true angle_build_tests=false angle_build_samples=false symbol_level=1 use_lld=true'
+          gn gen out/android --args='target_os="android" target_cpu="arm64" is_debug=false is_official_build=true chrome_pgo_phase=0 angle_enable_vulkan=true angle_enable_gl=true angle_build_tests=false angle_build_samples=false symbol_level=1 use_lld=true'
       - run: |
           cd $HOME/angle
           ninja -C out/android -j4 libEGL_angle libGLESv2_angle libGLESv1_CM_angle libfeature_support_angle
