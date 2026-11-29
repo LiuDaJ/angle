@@ -17,7 +17,7 @@ jobs:
       - run: |
           cd $HOME
           gclient config --unmanaged https://chromium.googlesource.com/angle/angle.git
-          gclient sync --no-history --shallow
+          gclient sync --reset --force
           ls -la $HOME/angle/.gn
         env:
           DEPOT_TOOLS_WIN_TOOLCHAIN: 0
