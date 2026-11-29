@@ -15,9 +15,10 @@ jobs:
           git clone --depth 1 https://chromium.googlesource.com/chromium/tools/depot_tools.git $HOME/depot_tools
           echo "$HOME/depot_tools" >> $GITHUB_PATH
       - run: |
-          mkdir -p $HOME/angle && cd $HOME/angle
+          cd $HOME
           gclient config --unmanaged https://chromium.googlesource.com/angle/angle.git
           gclient sync --no-history --shallow
+          ls -la $HOME/angle/.gn
         env:
           DEPOT_TOOLS_WIN_TOOLCHAIN: 0
       - run: |
