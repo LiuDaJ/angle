@@ -17,8 +17,8 @@ jobs:
       - run: |
           cd $HOME
           gclient config --unmanaged https://chromium.googlesource.com/angle/angle.git
-          gclient sync --reset --force
-          ls -la $HOME/angle/.gn
+          gclient sync --reset --force --custom-var=checkout_android=true
+          ls -la $HOME/angle/third_party/android_sdk/BUILD.gn
         env:
           DEPOT_TOOLS_WIN_TOOLCHAIN: 0
       - run: |
