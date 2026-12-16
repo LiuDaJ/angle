@@ -10,7 +10,7 @@ jobs:
           df -h /
       - run: |
           sudo apt-get update
-          sudo apt-get install -y python3 git ninja-build pkg-config libgl1-mesa-dev libglu1-mesa-dev
+          sudo apt-get install -y python3 git ninja-build pkg-config libgl1-mesa-dev libglu1-mesa-dev binutils
       - run: |
           git clone --depth 1 https://chromium.googlesource.com/chromium/tools/depot_tools.git $HOME/depot_tools
           echo "$HOME/depot_tools" >> $GITHUB_PATH
@@ -40,6 +40,7 @@ jobs:
       - run: |
           mkdir -p $HOME/out
           find $HOME/angle/out/android -name "*.so" -exec cp -v {} $HOME/out/ \;
+          for f in $HOME/out/*.so; do strip --strip-unneeded "$f" 2>/dev/null || true; done
           ls -lh $HOME/out/
       - uses: actions/upload-artifact@v4
         with:
